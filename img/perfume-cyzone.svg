@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Perfume femenino Kairos 3.7">
+  <defs>
+    <linearGradient id="glass1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9c2db"/>
+      <stop offset="55%" stop-color="#e0569a"/>
+      <stop offset="100%" stop-color="#9e195f"/>
+    </linearGradient>
+    <linearGradient id="cap1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd082"/>
+      <stop offset="100%" stop-color="#ea7317"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="180" cy="236" rx="74" ry="12" fill="#e9cfd9"/>
+  <rect x="160" y="54" width="40" height="24" rx="4" fill="url(#cap1)"/>
+  <rect x="150" y="34" width="60" height="24" rx="8" fill="#241521"/>
+  <rect x="115" y="76" width="130" height="150" rx="28" fill="url(#glass1)" stroke="#ffffff" stroke-width="3"/>
+  <rect x="135" y="115" width="90" height="68" rx="10" fill="#fff9f7" opacity="0.92"/>
+  <text x="180" y="144" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#241521">FRAGANCIA</text>
+  <text x="180" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#c81d77">EAU DE PARFUM</text>
+  <circle cx="90" cy="70" r="7" fill="#f39c38" opacity="0.7"/>
+  <circle cx="272" cy="96" r="5" fill="#c81d77" opacity="0.6"/>
+</svg>

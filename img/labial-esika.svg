@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Labial de larga duración">
+  <ellipse cx="180" cy="235" rx="68" ry="11" fill="#e9cfd9"/>
+  <!-- Base negra del labial -->
+  <rect x="148" y="142" width="64" height="84" rx="8" fill="#1d101b"/>
+  <!-- Anillo dorado -->
+  <rect x="152" y="114" width="56" height="30" rx="4" fill="#f39c38"/>
+  <!-- Barra de labial -->
+  <path d="M158 114 V68 C158 52, 202 42, 202 68 V114 Z" fill="#c81d77"/>
+  <path d="M164 114 V74 C164 64, 176 58, 178 68 V114 Z" fill="#ea5aa3" opacity="0.6"/>
+  <circle cx="105" cy="95" r="7" fill="#eb7a1c" opacity="0.6"/>
+  <circle cx="255" cy="135" r="6" fill="#c81d77" opacity="0.5"/>
+</svg>

@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual de Usuario Web del portal informativo Kairos 3.7 en Barquisimeto.">
+  <title>Manual de Usuario | Kairos 3.7</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="icon" type="image/png" href="logo.png">
+  
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #141013;
+      --bg-soft: #fdf7fa;
+      --brand-pink: #d63384;
+      --brand-pink-dark: #b02268;
+      --brand-gold: #d4a359;
+      --text-main: #221c20;
+      --text-muted: #5c5258;
+      --border-soft: #eadce3;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-soft);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .manual-header {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #2a1823 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--brand-gold);
+      padding: 1rem 0;
+    }
+
+    .manual-logo {
+      height: 52px;
+      width: auto;
+      max-width: 175px;
+      object-fit: contain;
+    }
+
+    .btn-kairos {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.52rem 1.15rem;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-kairos:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-kairos-primary {
+      background: linear-gradient(135deg, #e84393 0%, #f97316 100%);
+      color: #ffffff;
+      border: 1.5px solid transparent;
+      box-shadow: 0 8px 20px rgba(232, 67, 147, 0.32);
+    }
+
+    .btn-kairos-primary:hover {
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.38);
+    }
+
+    .btn-kairos-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .btn-kairos-outline:hover {
+      background-color: #ffffff;
+      color: var(--bg-dark);
+      border-color: #ffffff;
+    }
+
+    .sidebar-nav {
+      top: 1.5rem;
+      z-index: 100;
+    }
+
+    .sidebar-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(20, 16, 19, 0.05);
+      overflow: hidden;
+    }
+
+    .sidebar-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 1rem 1.15rem 0.65rem;
+      margin: 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .list-group-item {
+      border-left: 0;
+      border-right: 0;
+      border-color: var(--border-soft);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      padding: 0.72rem 1.15rem;
+      transition: all 0.15s ease;
+    }
+
+    .list-group-item:hover {
+      background-color: #fdf2f8;
+      color: var(--brand-pink);
+      padding-left: 1.35rem;
+    }
+
+    .list-group-item.active {
+      background-color: var(--brand-pink);
+      color: #ffffff;
+      border-color: var(--brand-pink);
+      font-weight: 600;
+    }
+
+    .content-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(20, 16, 19, 0.05);
+      padding: 2.25rem;
+    }
+
+    .manual-section {
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-soft);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .manual-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-pink);
+      margin-bottom: 0.25rem;
+    }
+
+    .manual-section h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-bottom: 1rem;
+    }
+
+    .manual-section h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-top: 1.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .step-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1rem;
+    }
+
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-badge {
+      background-color: var(--brand-pink);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.15rem;
+    }
+
+    .ui-control {
+      display: inline-block;
+      background-color: #f4eef2;
+      border: 1px solid #decbd5;
+      color: var(--bg-dark);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 0.05rem 0.45rem;
+      border-radius: 5px;
+    }
+
+    .zone-badge {
+      background-color: var(--brand-pink);
+      color: #ffffff;
+    }
+
+    .screenshot-box {
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin: 1.35rem 0;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(20, 16, 19, 0.04);
+    }
+
+    .screenshot-box img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      margin: 0 auto 0.75rem;
+    }
+
+    .screenshot-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: #fdf2f8;
+      color: var(--brand-pink-dark);
+      font-weight: 600;
+      box-shadow: none;
+    }
+
+    .accordion-button:focus {
+      box-shadow: 0 0 0 0.2rem rgba(214, 51, 132, 0.2);
+    }
+
+    .site-footer {
+      background-color: #110910;
+      color: #dfd0da;
+      padding: 3.75rem 0 1.75rem;
+      margin-top: 3rem;
+      border-top: 3px solid #c81d77;
+    }
+
+    .site-footer p {
+      margin-bottom: 0;
+    }
+
+    .site-footer ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+
+    .site-footer a {
+      text-decoration: none;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-logo {
+      width: 185px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-title {
+      color: #ffffff;
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-links a {
+      color: #d6c3d0;
+      font-size: 0.93rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #f39c38;
+    }
+
+    .footer-social {
+      margin-top: 1.15rem;
+    }
+
+    .footer-social-title {
+      color: #ffffff;
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-social-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .footer-social-link {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8eef4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .footer-social-link:hover {
+      background: linear-gradient(135deg, #c81d77 0%, #eb7a1c 100%);
+      border-color: transparent;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: #a993a2;
+    }
+
+    .scroll-top-fab {
+      position: fixed;
+      right: 1.35rem;
+      bottom: 1.35rem;
+      z-index: 1050;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c81d77 0%, #eb7a1c 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 26px rgba(200, 29, 119, 0.25);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .scroll-top-fab:hover {
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 14px 30px rgba(200, 29, 119, 0.36);
+    }
+
+    @keyframes show-scroll-top {
+      0% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      1% {
+        visibility: visible;
+        pointer-events: auto;
+      }
+      100% {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .scroll-top-fab {
+        animation: show-scroll-top linear both;
+        animation-timeline: scroll(root);
+        animation-range: 220px 360px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 11pt;
+      }
+      .no-print,
+      .sidebar-col,
+      .btn-kairos-primary,
+      .site-footer {
+        display: none !important;
+      }
+      .main-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+      }
+      .content-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .manual-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000 !important;
+      }
+      .accordion-collapse {
+        display: block !important;
+      }
+      .manual-section {
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .content-card {
+        padding: 1.4rem;
+      }
+      .scroll-top-fab {
+        width: 42px;
+        height: 42px;
+        right: 1rem;
+        bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body id="top" data-bs-spy="scroll" data-bs-target="#menu-manual" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" tabindex="0">
+
+  <header class="manual-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <a href="../index.html" class="d-inline-block" aria-label="Ir a la página principal de Kairos 3.7" title="Ir a la página principal">
+          <img src="logo.png" alt="Logotipo Kairos 3.7" class="manual-logo">
+        </a>
+        <div>
+          <span class="d-block text-uppercase small" style="color: var(--brand-gold); letter-spacing: 0.08em; font-weight: 700;">
+            Documentación Oficial • v1.0
+          </span>
+          <h1 class="h4 mb-0 text-white">Manual de Usuario — Kairos 3.7</h1>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2 no-print">
+        <a href="../index.html" class="btn-kairos btn-kairos-outline">Volver al Sitio Web</a>
+        <button type="button" onclick="window.print()" class="btn-kairos btn-kairos-primary">
+          Imprimir / Guardar PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container my-4 my-lg-5">
+    <div class="row g-4">
+
+      <aside class="col-lg-3 sidebar-col no-print">
+        <nav class="sticky-top sidebar-nav" aria-label="Índice del manual">
+          <div class="sidebar-card">
+            <p class="sidebar-title">Contenido del Manual</p>
+            <div id="menu-manual" class="list-group list-group-flush">
+              <a href="#introduccion" class="list-group-item list-group-item-action active">1. Introducción</a>
+              <a href="#requisitos" class="list-group-item list-group-item-action">2. Requisitos del Sistema</a>
+              <a href="#acceso" class="list-group-item list-group-item-action">3. Acceso y Navegación</a>
+              <a href="#mapa-interfaz" class="list-group-item list-group-item-action">4. Mapa Visual de la Interfaz</a>
+              <a href="#guia-funciones" class="list-group-item list-group-item-action">5. Guía de Funciones</a>
+              <a href="#faq" class="list-group-item list-group-item-action">6. Preguntas Frecuentes</a>
+              <a href="#soporte" class="list-group-item list-group-item-action">7. Soporte y Contacto</a>
+            </div>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="col-lg-9 main-col">
+        <article class="content-card">
+
+          <section id="introduccion" class="manual-section">
+            <span class="section-kicker">Sección 01</span>
+            <h2>1. Introducción</h2>
+            <p>
+              El presente <strong>Manual de Usuario Web</strong> describe de manera clara y práctica el funcionamiento
+              del sitio web informativo y catálogo digital de <strong>Kairos 3.7</strong>, empresa dedicada a la
+              comercialización de cremas hidratantes, maquillaje y perfumes al mayor y al detal en Barquisimeto, Estado Lara.
+            </p>
+
+            <div class="row g-3 my-3">
+              <div class="col-sm-6 col-md-3">
+                <div class="p-3 rounded border bg-light h-100">
+                  <small class="text-muted d-block">Sistema</small>
+                  <strong>Portal Web Kairos 3.7</strong>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="p-3 rounded border bg-light h-100">
+                  <small class="text-muted d-block">Versión</small>
+                  <strong>1.0 (Web Estática)</strong>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="p-3 rounded border bg-light h-100">
+                  <small class="text-muted d-block">Última actualización</small>
+                  <strong>Diciembre 2026</strong>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="p-3 rounded border bg-light h-100">
+                  <small class="text-muted d-block">Tecnologías</small>
+                  <strong>HTML5, CSS3, Bootstrap</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-info mb-0" role="alert">
+              <strong>Objetivo de la plataforma:</strong> Facilitar a los clientes y emprendedoras la consulta rápida
+              del catálogo de las marcas (Avon, Ésika, L'BEL, Cyzone, entre otras), horarios, ubicación 
+              y cotización directa mediante enlaces de WhatsApp sin necesidad de registro previo.
+            </div>
+          </section>
+
+          <section id="requisitos" class="manual-section">
+            <span class="section-kicker">Sección 02</span>
+            <h2>2. Requisitos del Sistema</h2>
+            <p>
+              Al tratarse de una aplicación web responsiva desarrollada con estándares HTML5 y CSS3, no requiere
+              instalación de programas adicionales ni creación de cuentas de usuario.
+            </p>
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 30%;">Componente</th>
+                    <th>Requerimiento Mínimo Recomendado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Navegadores compatibles</strong></td>
+                    <td>Google Chrome, Mozilla Firefox, Microsoft Edge, Safari o Brave (versiones actualizadas).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Dispositivos soportados</strong></td>
+                    <td>Computadora de escritorio, laptop, tablet o teléfono inteligente (Android / iOS).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Conexión a Internet</strong></td>
+                    <td>Conexión básica estable (datos móviles 3G/4G/5G o Wi-Fi) para cargar imágenes, mapas y abrir WhatsApp.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Aplicación externa</strong></td>
+                    <td>WhatsApp o WhatsApp Web instalado/activo para enviar solicitudes de pedidos y cotizaciones.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="acceso" class="manual-section">
+            <span class="section-kicker">Sección 03</span>
+            <h2>3. Acceso y Navegación Principal</h2>
+            <p>
+              Para ingresar y desplazarte por las diferentes páginas del portal web de Kairos 3.7, sigue estos pasos:
+            </p>
+
+            <ul class="step-list">
+              <li>
+                <span class="step-badge">1</span>
+                <div>
+                  <strong>Abre tu navegador web</strong> y escribe la dirección electrónica (URL) asignada al portal de
+                  <strong>Kairos 3.7</strong> 
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">2</span>
+                <div>
+                  <strong>Ubica la barra de navegación superior:</strong> Haz clic en cualquiera de las cinco secciones
+                  principales: <span class="ui-control">Inicio</span>, <span class="ui-control">Productos</span>,
+                  <span class="ui-control">Nosotros</span>, <span class="ui-control">Ubicación</span> o
+                  <span class="ui-control">Contacto</span>.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">3</span>
+                <div>
+                  <strong>Acceso rápido a WhatsApp:</strong> Haz clic en el botón <span class="ui-control">WhatsApp</span>
+                  situado en el extremo derecho del menú para iniciar una conversación directa con la tienda desde cualquier página.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">4</span>
+                <div>
+                  <strong>Navegación en teléfonos móviles:</strong> Presiona el ícono de menú desplegable
+                  (<span class="ui-control">&#9776;</span>) en la esquina superior derecha para mostrar u ocultar los enlaces.
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section id="mapa-interfaz" class="manual-section">
+            <span class="section-kicker">Sección 04</span>
+            <h2>4. Mapa Visual de la Interfaz</h2>
+            <p>
+              La página principal del sitio está organizada en cinco zonas visuales y funcionales que facilitan la
+              exploración del catálogo y el contacto directo:
+            </p>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <div class="p-3 border rounded h-100">
+                  <span class="badge zone-badge mb-2">Zona 1</span>
+                  <h3 class="mt-0">Inicio &amp; Bienvenida</h3>
+                  <p class="small text-muted mb-0">
+                    Incluye la cinta superior con datos de venta al mayor/detal y ubicación, el menú principal con el
+                    logotipo de Kairos 3.7, botón directo de WhatsApp y el banner de presentación de la tienda.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded h-100">
+                  <span class="badge zone-badge mb-2">Zona 2</span>
+                  <h3 class="mt-0">Nuestras Líneas de Productos</h3>
+                  <p class="small text-muted mb-0">
+                    Presenta las cuatro categorías principales del catálogo (<strong>Cremas Hidratantes</strong>,
+                    <strong>Maquillaje</strong>, <strong>Perfumes</strong> y <strong>Promociones</strong>) con enlaces
+                    directos a cada sección.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded h-100">
+                  <span class="badge zone-badge mb-2">Zona 3</span>
+                  <h3 class="mt-0">Favoritos de Nuestros Clientes</h3>
+                  <p class="small text-muted mb-0">
+                    Muestra los artículos más demandados en tienda física con su fotografía, descripción breve, etiqueta
+                    de disponibilidad y botón <span class="ui-control">Pedir</span> hacia WhatsApp.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 border rounded h-100">
+                  <span class="badge zone-badge mb-2">Zona 4</span>
+                  <h3 class="mt-0">Oportunidad de Emprendimiento</h3>
+                  <p class="small text-muted mb-0">
+                    Banda destacada dirigida a mujeres y emprendedoras interesadas en precios especiales al mayor y
+                    asesoría personalizada para iniciar su propio negocio.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="p-3 border rounded h-100">
+                  <span class="badge zone-badge mb-2">Zona 5</span>
+                  <h3 class="mt-0">Información de Contacto &amp; Pie de Página</h3>
+                  <p class="small text-muted mb-0">
+                    Cierre inferior del portal con el resumen institucional de Kairos 3.7, enlaces rápidos de
+                    navegación, dirección y número de WhatsApp
+                    <strong>0424-5201764</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <figure class="screenshot-box">
+              <img src="captura.jpg" alt="Mapa visual de las 5 zonas de la interfaz de Kairos 3.7" class="img-fluid">
+              <figcaption class="screenshot-caption">
+                <strong> Distribución visual de la interfaz de Kairos 3.7 dividida en sus cinco zonas principales.</strong>
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="guia-funciones" class="manual-section">
+            <span class="section-kicker">Sección 05</span>
+            <h2>5. Guía de Funciones por Sección</h2>
+            <p>
+              A continuación se detalla cómo utilizar cada sección operativa del sitio web:
+            </p>
+
+            <h3>5.1. Consultar y Filtrar el Catálogo</h3>
+            <ul class="step-list">
+              <li>
+                <span class="step-badge">1</span>
+                <div>
+                  Haz clic en <span class="ui-control">Productos</span> en el menú superior o en el botón
+                  <span class="ui-control">Ver Catálogo</span> de la pantalla de inicio.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">2</span>
+                <div>
+                  Selecciona una de las pestañas de filtro ubicadas sobre la cuadrícula:
+                  <span class="ui-control">Todos</span>, <span class="ui-control">Cremas Hidratantes</span>,
+                  <span class="ui-control">Maquillaje</span>, <span class="ui-control">Perfumes</span> o
+                  <span class="ui-control">Promociones</span>. El catálogo mostrará al instante únicamente los artículos
+                  de esa categoría.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">3</span>
+                <div>
+                  Revisa la ficha de cada producto (marca, descripción y modalidad mayor/detal) y presiona el botón
+                  verde <span class="ui-control">Pedir</span> o <span class="ui-control">Cotizar</span>.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">4</span>
+                <div>
+                  Confirma el envío en la ventana de WhatsApp que se abrirá automáticamente con el nombre exacto del
+                  producto preescrito.
+                </div>
+              </li>
+            </ul>
+
+            <div class="alert alert-warning" role="alert">
+              <strong>Importante:</strong> Los precios y disponibilidad de tonos se confirman en tiempo real por
+              WhatsApp al momento de realizar la consulta, debido a la rotación semanal de inventario.
+            </div>
+
+            <h3>5.2. Conocer la Empresa y el Equipo</h3>
+            <ul class="step-list">
+              <li>
+                <span class="step-badge">1</span>
+                <div>
+                  Ingresa a <span class="ui-control">Nosotros</span> desde la barra superior para leer la historia de
+                  constitución de <strong>Kairos 3.7</strong>.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">2</span>
+                <div>
+                  Desplázate hacia abajo para consultar la <strong>Misión</strong>, <strong>Visión</strong>, el programa
+                  de empoderamiento femenino y los perfiles del equipo de atención en tienda.
+                </div>
+              </li>
+            </ul>
+
+            <h3>5.3. Ver Ubicación, Horarios y Mapa</h3>
+            <ul class="step-list">
+              <li>
+                <span class="step-badge">1</span>
+                <div>
+                  Haz clic en <span class="ui-control">Ubicación</span> para visualizar la dirección exacta 
+                  y los puntos de referencia cercanos.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">2</span>
+                <div>
+                  Revisa la tabla de <strong>Horario de Atención</strong> antes de acudir
+                  presencialmente.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">3</span>
+                <div>
+                  Utiliza los controles <strong>+ / -</strong> dentro del mapa interactivo para acercar o alejar las
+                  calles, o presiona <span class="ui-control">Abrir en Google Maps</span> para trazar una ruta GPS desde tu teléfono.
+                </div>
+              </li>
+            </ul>
+
+            <h3>5.4. Realizar Consultas Rápidas por Motivo</h3>
+            <ul class="step-list">
+              <li>
+                <span class="step-badge">1</span>
+                <div>
+                  Accede a <span class="ui-control">Contacto</span> y ubícate en el panel derecho titulado
+                  <em>"Elige el motivo de tu mensaje"</em>.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">2</span>
+                <div>
+                  Haz clic en la opción deseada: <span class="ui-control">Compra al Detal</span>,
+                  <span class="ui-control">Compras al Mayor / Emprendedoras</span>,
+                  <span class="ui-control">Recibir Promociones</span> o
+                  <span class="ui-control">Confirmar Horario</span> para abrir el chat con el mensaje redactado.
+                </div>
+              </li>
+              <li>
+                <span class="step-badge">3</span>
+                <div>
+                  En la parte inferior de esa misma página, haz clic sobre cada pregunta de la sección
+                  <strong>Preguntas Frecuentes</strong> para desplegar o contraer su respuesta.
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section id="faq" class="manual-section">
+            <span class="section-kicker">Sección 06</span>
+            <h2>6. Preguntas Frecuentes y Solución de Errores</h2>
+            <p>
+              Haz clic sobre cada enunciado para desplegar la solución recomendada:
+            </p>
+
+            <div class="accordion" id="accordionManual">
+              <div class="accordion-item">
+                <h3 class="accordion-header mt-0">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                    ¿Qué hago si al presionar "Pedir" o "Consultar" en una computadora no se abre WhatsApp?
+                  </button>
+                </h3>
+                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#accordionManual">
+                  <div class="accordion-body">
+                    Verifica que tengas sesión iniciada en <strong>WhatsApp Web</strong> en tu navegador o la
+                    aplicación de escritorio instalada. En la ventana que abre el navegador, selecciona la opción
+                    <em>"Usar WhatsApp Web"</em> si no deseas descargar el programa.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header mt-0">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                    El mapa de la sección Ubicación aparece en blanco o tarda en cargar. ¿Cómo lo soluciono?
+                  </button>
+                </h3>
+                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#accordionManual">
+                  <div class="accordion-body">
+                    El mapa embebido requiere conexión activa a Internet. Recarga la página presionando
+                    <strong>F5</strong> (o deslizando hacia abajo en el celular) o haz clic directamente en el botón
+                    <span class="ui-control">Abrir en Google Maps</span> debajo del recuadro.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header mt-0">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                    ¿Cómo puedo guardar este Manual de Usuario en formato PDF?
+                  </button>
+                </h3>
+                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#accordionManual">
+                  <div class="accordion-body">
+                    Haz clic en el botón <span class="ui-control">Imprimir / Guardar PDF</span> ubicado en la esquina
+                    superior derecha de este manual. En el cuadro de diálogo de tu navegador, elige
+                    <strong>"Guardar como PDF"</strong> como destino y presiona Guardar; el diseño ocultará
+                    automáticamente el menú lateral para generar un documento limpio.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header mt-0">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                    ¿Es necesario crear una cuenta o contraseña para ver los productos?
+                  </button>
+                </h3>
+                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#accordionManual">
+                  <div class="accordion-body">
+                    No. El portal de Kairos 3.7 es de acceso libre y público para todos los visitantes, sin registros,
+                    formularios complejos ni almacenamiento de contraseñas.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="soporte" class="manual-section">
+            <span class="section-kicker">Sección 07</span>
+            <h2>7. Soporte y Contacto</h2>
+            <p>
+              Para atención comercial o consultas sobre el catálogo publicado en el sitio web, comunícate a través de
+              los siguientes canales:
+            </p>
+
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="p-3 rounded border bg-light h-100">
+                  <h3 class="mt-0" style="color: var(--brand-pink);">Atención Comercial — Kairos 3.7</h3>
+                  <ul class="list-unstyled small mb-0">
+                    <li class="mb-2"><strong>WhatsApp Directo:</strong> 0424-5201764</li>
+                    <li class="mb-2"><strong>Dirección:</strong> C.C. Antonio, Carrera 18 con Calle 24, Oficina 16 "KAIROS", Barquisimeto, Edo. Lara.</li>
+                    <li class="mb-0"><strong>Responsable:</strong> Laurimar Pérez (Encargada).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </article>
+      </main>
+
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="../img/logo.png" alt="Kairos 3.7" class="footer-logo">
+          <p>
+            Kairos 3.7 — Comercializadora de cremas hidratantes, maquillaje y perfumes.
+            Atención cercana, calidad garantizada y ventas al mayor y al detal.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Navegación</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../catalogo.html">Catálogo y Promociones</a></li>
+            <li><a href="../nosotros.html">Nuestra Historia</a></li>
+            <li><a href="../ubicacion.html">Ubicación y Horarios</a></li>
+            <li><a href="../contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Visítanos y Escríbenos</h3>
+          <ul class="footer-links">
+            <li>C.C. Antonio, Carrera 18 con Calle 24, Oficina 16 "KAIROS", Barquisimeto, Edo. Lara.</li>
+            <li><a href="https://wa.me/584245201764" target="_blank" rel="noopener noreferrer">WhatsApp: 0424-5201764</a></li>
+            <li><a href="../ubicacion.html">Ver mapa y horarios</a></li>
+          </ul>
+          <div class="footer-social">
+            <h4 class="footer-social-title">Síguenos</h4>
+            <div class="footer-social-links">
+              <a href="https://wa.me/584245201764" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp" title="WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.26-1.64a11.88 11.88 0 0 0 5.8 1.48h.01c6.57 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.48-8.43zM12.07 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.93 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/kairosoficial4/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram" title="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </a>
+              <a href="https://www.tiktok.com/@kairosoficial48" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="TikTok" title="TikTok">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Kairos 3.7 Todos los derechos reservados.</span>
+        <span>Barquisimeto, Estado Lara • Proyecto Sociotecnológico UPTAEB</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" class="scroll-top-fab no-print" title="Subir al inicio" aria-label="Subir al inicio">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </a>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

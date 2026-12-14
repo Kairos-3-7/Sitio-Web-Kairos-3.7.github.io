@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Set cuidado corporal y fragancia">
+  <ellipse cx="180" cy="236" rx="95" ry="12" fill="#e9cfd9"/>
+  <!-- Frasco alto -->
+  <rect x="108" y="84" width="68" height="140" rx="18" fill="#eb7a1c" stroke="#ffffff" stroke-width="3"/>
+  <rect x="128" y="54" width="28" height="32" rx="6" fill="#241521"/>
+  <rect x="120" y="124" width="44" height="58" rx="8" fill="#fff9f7"/>
+  <text x="142" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#c81d77">BODY</text>
+  <!-- Frasco mediano -->
+  <rect x="190" y="120" width="76" height="104" rx="18" fill="#c81d77" stroke="#ffffff" stroke-width="3"/>
+  <rect x="206" y="98" width="44" height="24" rx="6" fill="#f39c38"/>
+  <rect x="204" y="146" width="48" height="44" rx="8" fill="#fff9f7"/>
+  <text x="228" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#eb7a1c">SET</text>
+</svg>

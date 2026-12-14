@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Paleta de maquillaje y sombras">
+  <ellipse cx="180" cy="236" rx="96" ry="11" fill="#e9cfd9"/>
+  <rect x="86" y="72" width="188" height="146" rx="18" fill="#241521" stroke="#f39c38" stroke-width="3"/>
+  <circle cx="126" cy="116" r="20" fill="#f8dce9"/>
+  <circle cx="180" cy="116" r="20" fill="#e0569a"/>
+  <circle cx="234" cy="116" r="20" fill="#c81d77"/>
+  <circle cx="126" cy="172" r="20" fill="#ffcf9e"/>
+  <circle cx="180" cy="172" r="20" fill="#f39c38"/>
+  <circle cx="234" cy="172" r="20" fill="#b84a14"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="Logo Kairos 3.7">
+  <defs>
+    <linearGradient id="kairosPink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6b1d70"/>
+      <stop offset="50%" stop-color="#b81b76"/>
+      <stop offset="100%" stop-color="#e12c82"/>
+    </linearGradient>
+    <linearGradient id="kairosOrange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffaa3b"/>
+      <stop offset="100%" stop-color="#ea6c15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Media luna naranja lateral -->
+  <path d="M36 44 C12 75, 16 122, 68 138 C32 118, 28 78, 42 48 Z" fill="url(#kairosOrange)"/>
+
+  <!-- Corona dorada sobre la K -->
+  <g fill="url(#kairosOrange)" transform="translate(42, 8)">
+    <path d="M12 38 L4 18 L18 26 L28 10 L38 26 L52 18 L44 38 Z"/>
+    <circle cx="4" cy="15" r="2.6"/>
+    <circle cx="28" cy="7" r="3"/>
+    <circle cx="52" cy="15" r="2.6"/>
+    <rect x="11" y="40" width="34" height="4" rx="2"/>
+  </g>
+
+  <!-- Letra K estilizada -->
+  <path d="M52 54 H64 V120 H52 Z" fill="url(#kairosPink)"/>
+  <path d="M64 87 L98 54 H113 L77 88 L116 125 H99 L64 90 Z" fill="url(#kairosPink)"/>
+
+  <!-- Letras AIROS -->
+  <text x="120" y="114" font-family="'Segoe UI', Arial, sans-serif" font-size="60" font-weight="600" letter-spacing="4" fill="url(#kairosPink)">AIR</text>
+  <circle cx="277" cy="92" r="24" fill="none" stroke="url(#kairosPink)" stroke-width="5.5"/>
+  <text x="277" y="99" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="url(#kairosOrange)">3.7</text>
+  <text x="310" y="114" font-family="'Segoe UI', Arial, sans-serif" font-size="60" font-weight="600" letter-spacing="4" fill="url(#kairosPink)">S</text>
+</svg>

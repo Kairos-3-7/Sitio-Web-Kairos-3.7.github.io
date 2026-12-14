@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-label="Crema corporal hidratante">
+  <defs>
+    <linearGradient id="creamBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffdec2"/>
+      <stop offset="100%" stop-color="#f28c38"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="180" cy="234" rx="78" ry="12" fill="#ebd4cb"/>
+  <rect x="118" y="96" width="124" height="130" rx="22" fill="url(#creamBody)" stroke="#ffffff" stroke-width="3"/>
+  <rect x="110" y="72" width="140" height="32" rx="10" fill="#c81d77"/>
+  <rect x="132" y="128" width="96" height="58" rx="10" fill="#fff9f7"/>
+  <text x="180" y="154" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#241521">HIDRATACIÓN</text>
+  <text x="180" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#eb7a1c">CREMA CORPORAL</text>
+  <circle cx="268" cy="76" r="8" fill="#f8dce9"/>
+  <circle cx="88" cy="116" r="6" fill="#eb7a1c" opacity="0.6"/>
+</svg>
